@@ -20,10 +20,10 @@ project:
     polynomial vanishes at all points but one, so no coefficient is
     computed explicitly.
   authors:
-    - "TODO(human)"
+    - "Tuna Ovul"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "TODO(human)"
+    - "Tuna Ovul"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
@@ -123,7 +123,7 @@ automation:
         and standard axioms only.
       cost:
         wall_time: "not fully tracked"
-        spend_usd: "TODO(human)"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
         hardware: "local machine"
       prompting_notes: >-
         Provers received the locked statement and a one-page brief of the
@@ -137,10 +137,10 @@ automation:
         (module system, Lean v4.35.0, Mathlib-only Challenge).
       cost:
         wall_time: "not fully tracked"
-        spend_usd: "TODO(human)"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
         hardware: "local machine"
       prompting_notes: "n/a"
-  spend_usd: "TODO(human)"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
   notes: >-
     No human wrote the Lean proof. The human chose the target and approved
     the formal statement before any proving; AI agents wrote and checked the
