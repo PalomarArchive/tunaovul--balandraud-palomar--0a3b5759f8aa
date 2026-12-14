@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Balandraud's theorem: maximal zero-sum-free sets in Z/pZ (Selfridge's conjecture)"
+  description: >-
+    For a prime p, a set A of residues modulo p is zero-sum-free if no
+    nonempty subset of A sums to 0 modulo p. Selfridge conjectured, and
+    Balandraud proved in 2012, that the largest zero-sum-free subset of Z/pZ
+    has exactly k elements, where k is the largest integer with
+    k(k+1)/2 < p. This settles Erdős Problem 540 for prime moduli with the
+    exact constant. The formalization proves both halves for every prime p:
+    every zero-sum-free A satisfies |A|(|A|+1) < 2p, and every k with
+    k(k+1) < 2p is the size of a zero-sum-free set (the set {1, ..., k}).
+    The upper bound follows the polynomial method of Balandraud's later
+    paper "Addition theorems in F_p via the polynomial method", specialised
+    to zero-sum-free sets and built on Mathlib's Combinatorial
+    Nullstellensatz: a reverse form of the Nullstellensatz shows that a
+    certain coefficient is nonzero by exhibiting a grid on which the
+    polynomial vanishes at all points but one, so no coefficient is
+    computed explicitly.
+  authors:
+    - "TODO(human)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "TODO(human)"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30", "11P70", "11B75"]
+
+sources:
+  - title: "An addition theorem and maximal zero-sum free sets in Z/pZ"
+    authors:
+      - "Éric Balandraud"
+    id: "doi:10.1007/s11856-011-0171-9"
+    type: paper
+    location: >-
+      Israel Journal of Mathematics 188 (2012), 405-429; erratum, Israel
+      Journal of Mathematics 192 (2012), 1009-1010
+      (doi:10.1007/s11856-012-0065-5); preprint arXiv:0907.3492
+    relationship: formalizes
+    note: >-
+      The formalized theorem is this paper's proof of Selfridge's
+      conjecture: the maximal size of a zero-sum-free subset of Z/pZ, for
+      every prime p (Theorem 9 of arXiv:0907.3492). The paper derives it from
+      its addition theorem with the polynomial method and a binomial
+      determinant. The Lean proof does not compute that determinant; it
+      follows the coefficient-free argument of the next source.
+    author_endorsement: not-contacted
+  - title: "Addition theorems in F_p via the polynomial method"
+    authors:
+      - "Éric Balandraud"
+    id: "arXiv:1702.06419"
+    type: paper
+    location: "https://arxiv.org/abs/1702.06419"
+    relationship: adapts
+    note: >-
+      The proof of the upper bound adapts this paper's coefficient-formula
+      argument (its Theorem 2) to zero-sum-free sets. Instead of computing
+      the coefficient, the formalization shows it is nonzero with a reverse
+      Combinatorial Nullstellensatz and a uniqueness argument for an
+      extremal grid point.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #540"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/540"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/540"
+    relationship: background
+    note: >-
+      The problem asks whether every subset of Z/NZ of size much larger than
+      N^(1/2) contains a nonempty zero-sum subset; Szemerédi proved this. The
+      page notes that Erdős suggested the threshold (2N)^(1/2), that this is
+      also a conjecture of Selfridge, and that Balandraud proved it for prime
+      N. That exact threshold for prime N is the result formalized here.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/540.lean"
+    relationship: builds-on
+    note: >-
+      The definition Erdos540.HasZeroSubsetSum is copied verbatim from this
+      file into Balandraud/Statement.lean, and Challenge.lean restates it in
+      the same source form; Comparator checks that the two are the same term.
+      The theorem Erdos540.erdos_540 of that file (a bound C sqrt(N) for every
+      modulus N) is a different statement and is not formalized here.
+  - id: "https://github.com/tunaovul/balandraud-lean/tree/be42d6530e9f868d12ccd69f95a5c27c73fe7fd2"
+    relationship: other
+    note: >-
+      The same proof, built against formal-conjectures (commit 54914c8e) on
+      Lean v4.33.1. This repository is a port of it to Lean v4.35.0, the
+      module system and Mathlib alone; the mathematical argument is unchanged.
+
+status:
+  scope: >-
+    Formalizes, for every prime p, the exact maximal size of a zero-sum-free
+    subset of ZMod p: every A with no nonempty zero-sum subset satisfies
+    |A|(|A|+1) < 2p, and for every k with k(k+1) < 2p some A with exactly k
+    elements has no nonempty zero-sum subset. Composite moduli, other finite
+    abelian groups and the structure of the extremal sets are not addressed.
+    Balandraud's addition theorem itself (the lower bound
+    min(p, |A|(|A|+1)/2) on the number of subset sums when A and -A are
+    disjoint) is not part of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Found the proof: decomposed the argument into lemma statements and
+        proved them in Lean in separate agent sessions, with Lean compiler
+        feedback through a Lean language-server tool. All runs used a
+        research harness with a locked statement, kernel-checked verification
+        and standard axioms only.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "TODO(human)"
+        hardware: "local machine"
+      prompting_notes: >-
+        Provers received the locked statement and a one-page brief of the
+        polynomial-method route; one attempt received the statement only.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration, literature and statement checks, cleanup of the Lean
+        code, documentation, and the port of the proof to this Palomar layout
+        (module system, Lean v4.35.0, Mathlib-only Challenge).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "TODO(human)"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "TODO(human)"
+  notes: >-
+    No human wrote the Lean proof. The human chose the target and approved
+    the formal statement before any proving; AI agents wrote and checked the
+    proof, and the Lean kernel checked it. The tools used are Lean 4 and
+    Mathlib, Claude Code, and the harness described above.
+
+fidelity:
+  divergences: >-
+    None known. The statement covers every prime p, including p = 2, where
+    the maximum is 1. Sets are finite sets of residues, so no element is
+    repeated. The bound k(k+1)/2 < p is written in the equivalent integer
+    form k(k+1) < 2p.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. Before the Lean
+    work, a fresh AI session that had not written the informal argument
+    reviewed it against the 2017 paper and listed gaps, all of which were
+    fixed before formalization. The formal statement was approved by the
+    human maintainer before proving, and the definition of a zero-sum subset
+    is that of google-deepmind/formal-conjectures.
+
+alignment:
+  namespace: "Balandraud"
+  statements:
+    - source: "Balandraud (2012), Selfridge's conjecture for every prime p (Theorem 9 of arXiv:0907.3492)"
+      lean: "Balandraud.selfridge_conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every prime p: (1) every A ⊆ ZMod p with no nonempty zero-sum
+        subset satisfies A.card * (A.card + 1) < 2 * p; (2) for every k with
+        k * (k + 1) < 2 * p there is A ⊆ ZMod p with A.card = k and no
+        nonempty zero-sum subset. Together: the maximum size is the largest k
+        with k(k+1)/2 < p.
+
+acknowledgements: >-
+  Mathlib, in particular its Combinatorial Nullstellensatz. The definition
+  Erdos540.HasZeroSubsetSum is copied from google-deepmind/formal-conjectures
+  (Apache-2.0, copyright The Formal Conjectures Authors).
